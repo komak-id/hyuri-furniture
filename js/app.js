@@ -16,7 +16,7 @@ function katalog(){
 function detail(p){
   return `<p style="margin-bottom:12px"><a href="#/">← Kembali ke katalog</a></p>
   <div class="detail">
-    <model-viewer src="${p.model}" alt="${p.nama}" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor"
+    <model-viewer src="${p.model}" alt="${p.nama}" ar ar-modes="scene-viewer webxr quick-look" ar-scale="fixed" ar-placement="floor"
       camera-controls touch-action="pan-y" camera-orbit="30deg 75deg 130%" max-camera-orbit="auto auto 160%" interaction-prompt="none" shadow-intensity="1">
       <button slot="ar-button" class="tombol ar">Lihat di Ruangan Saya</button>
     </model-viewer>
