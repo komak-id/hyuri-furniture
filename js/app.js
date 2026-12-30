@@ -34,12 +34,24 @@ function tentang(){
   <table><tr><td>Alamat</td><td>${TOKO.alamat}</td></tr><tr><td>Jam buka</td><td>${TOKO.jam}</td></tr></table>
   ${tombolWA(`Halo ${TOKO.nama}, saya mau bertanya.`)}`;
 }
+// kekuatan bayangan yang tertanam di model: atur "bayanganModel" di produk.js (0 sampai 1)
+function aturBayangan(){
+  isi.querySelectorAll('model-viewer').forEach(mv => {
+    const p = PRODUK.find(x => x.model === mv.getAttribute('src'));
+    if (p.bayanganModel == null) return;
+    mv.addEventListener('load', () => {
+      const m = mv.model.materials.find(m => m.name === 'bayangan');
+      if (m) m.pbrMetallicRoughness.setBaseColorFactor([0, 0, 0, p.bayanganModel]);
+    });
+  });
+}
 function tampil(){
   const [ , hal, id] = location.hash.split('/');
   const p = PRODUK.find(x => x.id === id);
   isi.innerHTML = hal === 'tentang' ? tentang() : (hal === 'produk' && p) ? detail(p) : katalog();
   document.querySelectorAll('nav a').forEach(a =>
     a.toggleAttribute('aria-current', a.dataset.h === (hal === 'tentang' ? 'tentang' : 'katalog')));
+  aturBayangan();
   scrollTo(0, 0);
 }
 document.querySelector('.logo').textContent = TOKO.nama;
