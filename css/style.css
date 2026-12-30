@@ -1,0 +1,29 @@
+  :root{--latar:#F5F1EA;--kartu:#FFFDF9;--teks:#3B342E;--sage:#7F917A;--sage-tua:#5F715B;--kayu:#C2A583}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--latar);color:var(--teks);font:16px/1.55 system-ui,sans-serif}
+  .wadah{max-width:960px;margin:0 auto;padding:0 16px}
+  header .wadah{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:16px;padding-bottom:16px}
+  a{color:inherit;text-decoration:none}
+  .logo{font:600 1.3rem Georgia,serif}
+  nav a{margin-left:16px;padding:6px 0}
+  nav a[aria-current]{border-bottom:2px solid var(--sage-tua)}
+  h1,h2,h3{font-family:Georgia,serif;font-weight:600;line-height:1.25}
+  .banner{background:#E4E5DA;border-radius:20px;padding:36px 24px;margin-bottom:28px}
+  .banner h1{font-size:1.8rem;margin-bottom:8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:12px}
+  .kartu{background:var(--kartu);border-radius:16px;overflow:hidden;display:block}
+  .kartu model-viewer{width:100%;height:220px;pointer-events:none;background:#EFE9DF}
+  .kartu div{padding:14px 16px}
+  .harga{color:var(--sage-tua);font-weight:600}
+  .kecil{font-size:.85rem;opacity:.75}
+  .detail{display:grid;gap:20px}
+  @media(min-width:720px){.detail{grid-template-columns:1.2fr 1fr}}
+  .detail model-viewer{width:100%;height:62vh;min-height:340px;background:#EFE9DF;border-radius:20px}
+  .tombol{display:block;width:100%;text-align:center;border:0;border-radius:999px;padding:14px;font:600 1rem system-ui,sans-serif;background:var(--sage-tua);color:#fff;cursor:pointer;margin-top:12px}
+  .tombol.garis{background:transparent;color:var(--teks);border:1.5px solid var(--kayu)}
+  .tombol[disabled]{opacity:.55;cursor:default}
+  .ar{position:absolute;left:16px;right:16px;bottom:16px;width:auto}
+  table{width:100%;border-collapse:collapse;margin:16px 0}
+  td{padding:8px 0;border-bottom:1px solid #E2DACD}
+  td:last-child{text-align:right}
+  footer{margin-top:48px;padding:24px 0;border-top:1px solid #E2DACD;font-size:.85rem}
